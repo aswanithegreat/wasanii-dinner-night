@@ -18,7 +18,9 @@ export async function onRequestPost({ request, env }) {
     // 2. Check required environment variables
     stage = "environment_check";
 
-    const missingVariables = [
+  const availableVariables = Object.keys(env);
+
+const missingVariables = [
   !env.TURNSTILE_SECRET_KEY && "TURNSTILE_SECRET_KEY",
   !env.SUPABASE_URL && "SUPABASE_URL",
   !env.SUPABASE_SECRET_KEY && "SUPABASE_SECRET_KEY"
@@ -27,9 +29,13 @@ export async function onRequestPost({ request, env }) {
 if (missingVariables.length > 0) {
   return Response.json(
     {
-      error: `Server configuration problem. Missing: ${missingVariables.join(", ")}`
+      error: "Server configuration problem.",
+      missing: missingVariables,
+      available: availableVariables
     },
     { status: 500 }
+  );
+}
   );
 }
 
