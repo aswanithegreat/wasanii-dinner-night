@@ -18,15 +18,21 @@ export async function onRequestPost({ request, env }) {
     // 2. Check required environment variables
     stage = "environment_check";
 
-    if (
-      !env.TURNSTILE_SECRET_KEY ||
-      !env.SUPABASE_URL ||
-      !env.SUPABASE_SECRET_KEY
-    ) {
-      console.error("Missing required environment variable.");
-      return Response.json(
-        { error: "Server configuration problem.", stage },
-        { status: 500 }
+    const missingVariables = [
+  !env.TURNSTILE_SECRET_KEY && "TURNSTILE_SECRET_KEY",
+  !env.SUPABASE_URL && "SUPABASE_URL",
+  !env.SUPABASE_SECRET_KEY && "SUPABASE_SECRET_KEY"
+].filter(Boolean);
+
+if (missingVariables.length > 0) {
+  return Response.json(
+    {
+      error: "Server configuration problem.",
+      missing: missingVariables
+    },
+    { status: 500 }
+  );
+}
       );
     }
 
