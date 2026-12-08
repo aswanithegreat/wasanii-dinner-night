@@ -27,10 +27,11 @@ export async function onRequestPost({ request, env }) {
 if (missingVariables.length > 0) {
   return Response.json(
     {
-      error: "Server configuration problem.",
-      missing: missingVariables
+      error: `Server configuration problem. Missing: ${missingVariables.join(", ")}`
     },
     { status: 500 }
+  );
+}
   );
 }
       );
