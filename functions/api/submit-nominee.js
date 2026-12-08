@@ -33,9 +33,6 @@ if (missingVariables.length > 0) {
   );
 }
   );
-}
-      );
-    }
 
     // 3. Read and validate submitted information
     stage = "request_validation";
